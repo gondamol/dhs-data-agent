@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-app = ["streamlit>=1.36"]
+app = ["streamlit>=1.36", "pandas>=2.0"]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.5"]
