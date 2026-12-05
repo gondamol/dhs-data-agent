@@ -17,6 +17,8 @@ cost), with every tool call the agent made and the data rows behind each
 number. Built by `scripts/record_demo.py` and `scripts/build_demo_page.py`;
 the page is [`demo/index.html`](demo/index.html).
 
+![Walkthrough of the DHS data agent demo: tool calls, checked answer and the data rows behind it.](demo/demo.gif)
+
 ## The problem
 
 DHS surveys are the main source of population health data in many countries,
