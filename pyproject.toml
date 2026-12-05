@@ -40,3 +40,5 @@ addopts = "-q"
 # Question tables read better one question per line.
 "evals/build_questions.py" = ["E501"]
 "evals/run_evals.py" = ["E501"]
+"scripts/record_demo.py" = ["E501"]
+"scripts/build_demo_page.py" = ["E501"]

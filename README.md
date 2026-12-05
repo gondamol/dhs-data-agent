@@ -11,6 +11,12 @@ not exist.
 with gold answers computed from the API (results below). It has not been
 tested with analysts or programme staff.
 
+**[Try the recorded demo](https://gondamol.github.io/projects/ai-applications/dhs-data-agent/demo/)**:
+six real answers from a live run, replayed on a static page (no key, no
+cost), with every tool call the agent made and the data rows behind each
+number. Built by `scripts/record_demo.py` and `scripts/build_demo_page.py`;
+the page is [`demo/index.html`](demo/index.html).
+
 ## The problem
 
 DHS surveys are the main source of population health data in many countries,
@@ -189,8 +195,10 @@ Settings are in `.env.example`. DHS responses are cached in `.cache/dhs/`
 
 All statistics come from **The DHS Program API** (ICF), https://api.dhsprogram.com.
 No microdata or individual records are used: the API serves published,
-aggregated indicators. Nothing from the API is committed to this repository;
-the test fixtures are synthetic. Check the DHS Program's terms of use before
+aggregated indicators. The only API data committed is the demo
+(`demo/replay.json`): the published values the agent fetched for six
+questions, each with its survey and indicator. The test fixtures are
+synthetic. Check the DHS Program's terms of use before
 reusing data, and cite The DHS Program as the source.
 
 ## Project layout
@@ -205,10 +213,12 @@ src/dhs_agent/
   llm.py           Claude backend and scripted offline backend
   budget.py        cost caps
 evals/             questions, gold builder, runner, results
+scripts/           record and build the replay demo
+demo/              recorded answers and the static demo page
 app/               Streamlit UI
 tests/             53 offline tests
 ```
 
 ## Licence
 
-MIT (code). Data belongs to The DHS Program and is not included.
+MIT (code). Data belongs to The DHS Program; only the demo's recorded values are included, with citation.
