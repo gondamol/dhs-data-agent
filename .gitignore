@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# DHS API responses are fetched at run time and cached here, never committed
+.cache/
+data/*
+!data/.gitkeep
+
+# Eval runs (results.md is committed)
+evals/runs/
+evals/results_mock.md
