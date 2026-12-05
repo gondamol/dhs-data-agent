@@ -87,3 +87,6 @@ def test_spelled_out_number_in_definition_allows_digit():
 
     assert ("under", "5") in phrases("children under five years")
     assert ("age", "15") in phrases("women age 15-49")
+    assert ("15-49", "49") in phrases("Total fertility rate 15-49")
+    assert ("basic", "8") in phrases("Fully vaccinated (8 basic antigens)")
+    assert ("15-49", "49") not in phrases("49 women")

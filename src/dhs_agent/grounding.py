@@ -39,10 +39,21 @@ _NUMBER_WORDS = {word: n for n, word in enumerate(_WORDS, start=1)}
 _SPELLED = re.compile(r"\b(" + "|".join(_NUMBER_WORDS) + r")\b", re.IGNORECASE)
 
 
+_NUM_WORD = re.compile(r"(\d+(?:\.\d+)?)[\s-]+([A-Za-z]+)")
+_RANGE = re.compile(r"(\d+)\s*-\s*(\d+)")
+
+
 def phrases(text: str) -> set[tuple[str, str]]:
-    """(word, number) pairs such as ('under', '5') or ('age', '15'). "five" counts as 5."""
+    """Numbers in context: ('under', '5'), ('8', 'basic'), and ranges ('15-49', '49').
+
+    "five" counts as 5. A number is licensed only together with its context.
+    """
     text = _SPELLED.sub(lambda m: str(_NUMBER_WORDS[m.group(1).lower()]), text.replace(",", ""))
-    return {(w.lower(), n) for w, n in _WORD_NUM.findall(text)}
+    pairs = {(w.lower(), n) for w, n in _WORD_NUM.findall(text)}
+    pairs |= {(w.lower(), n) for n, w in _NUM_WORD.findall(text)}
+    for lo, hi in _RANGE.findall(text):
+        pairs |= {(f"{lo}-{hi}", lo), (f"{lo}-{hi}", hi)}
+    return pairs
 
 
 def matches(shown: str, value: float) -> bool:

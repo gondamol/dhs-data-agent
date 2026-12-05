@@ -35,3 +35,8 @@ ignore = ["SIM905"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.ruff.lint.per-file-ignores]
+# Question tables read better one question per line.
+"evals/build_questions.py" = ["E501"]
+"evals/run_evals.py" = ["E501"]
