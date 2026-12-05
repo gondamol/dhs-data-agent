@@ -80,3 +80,10 @@ def test_numbers_in_question_are_allowed(refs):
     q = "Did stunting fall between 2014 and 2022?"
     assert check_fact("Yes: from 25 in 2014 to 20 in 2022.", ["D2", "D3"], refs, q).passed
     assert json.dumps(numbers_in(q)) == '["2014", "2022"]'
+
+
+def test_spelled_out_number_in_definition_allows_digit():
+    from dhs_agent.grounding import phrases
+
+    assert ("under", "5") in phrases("children under five years")
+    assert ("age", "15") in phrases("women age 15-49")

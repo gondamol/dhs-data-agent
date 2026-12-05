@@ -209,7 +209,8 @@ class Agent:
         result.facts = [c for c in checks if c.passed]
         result.dropped = [c for c in checks if not c.passed]
         caveats = list(payload.get("caveats", []))
-        result.caveats = [c for c in caveats if check_caveat(c, refs, result.question)]
+        years = self.toolbox.survey_years
+        result.caveats = [c for c in caveats if check_caveat(c, refs, result.question, years)]
         result.dropped_caveats = [c for c in caveats if c not in result.caveats]
         result.explanation = payload.get("explanation", "")
         if payload.get("status") == "not_available":
@@ -240,6 +241,12 @@ def render(result: AgentResult, refs: dict) -> str:
         for fact in result.facts:
             cites = "; ".join(refs[r].citation() for r in fact.refs if refs[r].kind == "data")
             lines.append(f"- {fact.statement}" + (f" [{cites}]" if cites else ""))
+        if result.dropped:
+            n = len(result.dropped)
+            lines.append(
+                f"Note: {n} statement{'s were' if n > 1 else ' was'} removed because "
+                f"{'their numbers' if n > 1 else 'its numbers'} could not be matched to the data."
+            )
     lines += [f"Note: {c}" for c in result.caveats]
     lines.append(SOURCE_NOTE)
     return "\n".join(lines)

@@ -34,9 +34,15 @@ def numbers_in(text: str) -> list[str]:
 _WORD_NUM = re.compile(r"([A-Za-z]+)[\s-]+(\d+(?:\.\d+)?)")
 
 
+_WORDS = "one two three four five six seven eight nine ten eleven twelve".split()
+_NUMBER_WORDS = {word: n for n, word in enumerate(_WORDS, start=1)}
+_SPELLED = re.compile(r"\b(" + "|".join(_NUMBER_WORDS) + r")\b", re.IGNORECASE)
+
+
 def phrases(text: str) -> set[tuple[str, str]]:
-    """(word, number) pairs such as ('under', '5') or ('age', '15')."""
-    return {(w.lower(), n) for w, n in _WORD_NUM.findall(text.replace(",", ""))}
+    """(word, number) pairs such as ('under', '5') or ('age', '15'). "five" counts as 5."""
+    text = _SPELLED.sub(lambda m: str(_NUMBER_WORDS[m.group(1).lower()]), text.replace(",", ""))
+    return {(w.lower(), n) for w, n in _WORD_NUM.findall(text)}
 
 
 def matches(shown: str, value: float) -> bool:
@@ -90,9 +96,11 @@ def check_fact(statement: str, cited: list[str], refs: dict[str, Ref], question:
     return FactCheck(statement, cited, True)
 
 
-def check_caveat(text: str, refs: dict[str, Ref], question: str) -> bool:
+def check_caveat(
+    text: str, refs: dict[str, Ref], question: str, survey_years: set[str] | None = None
+) -> bool:
     """A caveat cites nothing, so its numbers may match any value the tools returned."""
-    allowed = set(numbers_in(question))
+    allowed = set(numbers_in(question)) | (survey_years or set())
     allowed_phrases: set[tuple[str, str]] = set()
     values = []
     for ref in refs.values():

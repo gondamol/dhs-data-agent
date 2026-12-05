@@ -67,6 +67,7 @@ def test_ungrounded_number_is_dropped(toolbox, prices):
     assert result.status == "answered"
     assert [f.statement for f in result.facts] == ["Stunting was 20 in 2022."]
     assert "15" in result.dropped[0].problem and "halved" not in result.text
+    assert "1 statement was removed" in result.text
 
 
 def test_all_facts_ungrounded_means_unverified(toolbox, prices):

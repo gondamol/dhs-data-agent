@@ -128,6 +128,7 @@ class Toolbox:
         self._n = {"D": 0, "C": 0}
         self._countries: dict[str, str] | None = None
         self.indicators_fetched: list[str] = []
+        self.survey_years: set[str] = set()  # from list_surveys, for checking caveats
 
     # --- helpers -------------------------------------------------------------
     def _new_ref(self, prefix: str, value: float, kind: str, record: dict) -> Ref:
@@ -177,6 +178,7 @@ class Toolbox:
     def list_surveys(self, country: str) -> dict:
         code = self.country_code(country)
         rows = self.source.get("surveys", {"countryIds": code})
+        self.survey_years |= {str(r["SurveyYear"]) for r in rows}
         return {
             "country": code,
             "surveys": [
