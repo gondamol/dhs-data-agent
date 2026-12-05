@@ -2,7 +2,8 @@
 
 A fact passes if each number in its statement matches one of:
   - the value behind a ref it cites (data row or calculation), at the
-    precision the statement shows ("17.6" matches 17.63; "18" matches 17.6);
+    precision the statement shows ("17.6" matches 17.63; "18" matches 17.6),
+    or that row's confidence bounds or sample size;
   - a calculation done in code only from the data rows it cites ("2.1 times"
     from C2 = D1 / D2, when the fact cites D1 and D2);
   - the survey year of a cited data row, or a number in a cited row's label
@@ -87,6 +88,9 @@ def check_fact(statement: str, cited: list[str], refs: dict[str, Ref], question:
         rec = refs[r].record
         if refs[r].kind == "data":
             allowed_text.add(str(rec["year"]))
+            # Confidence bounds and sample size are in the same cited row.
+            values += [float(rec[k]) for k in ("ci_low", "ci_high", "sample_unweighted")
+                       if rec.get(k) not in (None, "")]  # fmt: skip
             for key in ("label", "indicator", "definition"):
                 allowed_phrases |= phrases(rec.get(key, ""))
         else:  # a calculation's inputs may be quoted alongside its result

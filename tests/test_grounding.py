@@ -90,3 +90,12 @@ def test_spelled_out_number_in_definition_allows_digit():
     assert ("15-49", "49") in phrases("Total fertility rate 15-49")
     assert ("basic", "8") in phrases("Fully vaccinated (8 basic antigens)")
     assert ("15-49", "49") not in phrases("49 women")
+
+
+def test_confidence_bounds_and_sample_of_cited_row_are_allowed(toolbox):
+    args = {"indicator_id": "CN_NUTS_C_HA2", "country": "KE", "breakdown": "subnational"}
+    toolbox.run("get_data", {**args, "survey_ids": [], "label_contains": "Kilifi"})
+    refs = toolbox.refs
+    fact = check_fact("Kilifi: 40 (CI 38 to 42), from 5000 children.", ["D1"], refs, Q)
+    assert fact.passed, fact.problem
+    assert not check_fact("Kilifi: 40 (CI 30 to 42).", ["D1"], refs, Q).passed

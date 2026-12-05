@@ -22,7 +22,7 @@ from .grounding import FactCheck, check_caveat, check_fact
 from .llm import Backend, Turn
 from .tools import TOOLS, Toolbox, ToolError
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 MAX_TOKENS = 4000
 
 SYSTEM_PROMPT = """\
@@ -43,6 +43,10 @@ data, and say its year. Use rows with preferred=true when there is a choice.
 Answer rules:
 - Every number you state must come from a ref you cite (D1, C1...). Quote values \
 as the tool gave them; round only to one decimal place.
+- Describe the population in the words of the indicator's label or definition \
+("children", "teenage women"). Do not add age ranges or other numbers that the \
+tool results do not contain, even if you know them: every number is checked \
+against the data, and a fact with an unmatched number is removed.
 - Cite every ref a fact relies on: for a difference, cite the C ref and the two D refs.
 - If the data does not exist (indicator not collected, survey not yet published, \
 place or country not in DHS), set status "not_available" and say what is missing \
